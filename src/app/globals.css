@@ -24,3 +24,32 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Force dark text on all inputs, selects, textareas */
+input,
+select,
+textarea {
+  color: #0f172a;
+  background-color: #ffffff;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* Force dark text everywhere for form fields (overrides Tailwind utilities) */
+input,
+select,
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"] {
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
