@@ -31,11 +31,25 @@ export default function LoginForm() {
     setError('');
     setLoading(true);
 
-    const res = await signIn('credentials', {
-      email: form.email,
-      password: form.password,
-      redirect: false,
-    });
+    let res;
+    try {
+      res = await signIn('credentials', {
+        email: form.email,
+        password: form.password,
+        redirect: false,
+      });
+    } catch (err) {
+      // NextAuth v5 throws TypeError when the server response has no `url`
+      // (e.g. "Invalid callback URL" or a 500 error). Treat as login failure.
+      if (err instanceof TypeError && err.message.includes('URL constructor')) {
+        setLoading(false);
+        setError('Email ou mot de passe incorrect');
+        return;
+      }
+      setLoading(false);
+      setError('Une erreur est survenue. Réessayez.');
+      return;
+    }
 
     setLoading(false);
 
@@ -65,7 +79,6 @@ export default function LoginForm() {
       </h1>
       <p className="text-center text-slate-500 mb-6">Connexion à votre compte</p>
 
-      {/* Message de succès après inscription */}
       {justRegistered && (
         <div className="mb-4 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm flex items-center gap-2">
           <FaCheckCircle /> Compte créé avec succès. Connectez-vous.
@@ -128,10 +141,6 @@ export default function LoginForm() {
           Créer un compte
         </Link>
       </p>
-
     </div>
   );
 }
-
-
-
